@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Policies · The Jewish Eye</title><meta name="description" content="Image credits, privacy and copyright for The Jewish Eye."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+
+
+<link rel="stylesheet" href="https://use.typekit.net/rvz6rgb.css">
+<style>
+@font-face{font-family:"Ivy Epic";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IvyEpic-Regular.woff2) format("woff2")}
+@font-face{font-family:"Ivy Epic";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/IvyEpic-Bold.woff2) format("woff2")}
+@font-face{font-family:"Ivy Epic";font-weight:700;font-style:italic;font-display:swap;src:url(fonts/IvyEpic-BoldItalic.woff2) format("woff2")}
+</style>
+<style>
+:root{
+  --ink:#103CE6; --ink-deep:#0A279F; --paper:#FFFFFF; --light:#FFFFFF; --flare:#D8FF4A;
+  --line:rgba(255,255,255,.28); --pline:rgba(16,60,230,.22);
+  --display:"Helvetica Neue",Arial,sans-serif;
+  --serif:var(--display);
+  --mono:var(--display);
+  --gut:clamp(16px,3vw,40px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--light);font-family:var(--display);font-size:16px;line-height:1.5;margin:0;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--flare);outline-offset:3px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-variation-settings:"wdth" 88}
+.wrap{padding-inline:var(--gut)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px var(--gut);background:color-mix(in srgb,var(--ink) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px;font-variation-settings:"wdth" 80}
+.logo svg{width:30px;height:18px}
+.bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.pill{border:1px solid currentColor;border-radius:99px;padding:7px 14px;text-decoration:none}
+.pill:hover{background:var(--light);color:var(--ink)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px 56px;align-items:center;padding-block:40px 64px}
+h1{margin:0;font-weight:760;font-size:clamp(64px,12vw,200px);line-height:.8;letter-spacing:-.03em;font-variation-settings:"wdth" 75,"opsz" 96}
+@keyframes echo{0%,100%{transform:translate(0,0)}50%{transform:translate(1.4%,-1.6%)}}
+
+/* Film */
+
+/* Reading surface */
+.rail{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.rail a{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 12px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.2}
+.rail a.on{background:var(--ink);color:var(--light)}
+.chapters{display:flex;flex-direction:column;gap:120px}
+.ch{scroll-margin-top:90px;display:flex;flex-direction:column;gap:32px}
+.ch h2{margin:0;font-weight:760;font-size:clamp(36px,5vw,72px);line-height:.9;letter-spacing:-.02em;font-variation-settings:"wdth" 78,"opsz" 96;text-wrap:balance}
+.body{display:flex;flex-direction:column;gap:22px;max-width:36em}
+.body p{margin:0;font-family:var(--serif);font-size:23px;line-height:1.38}
+.box{background:var(--ink);color:var(--light);border-radius:4px;padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:16px}
+.box h3{margin:0;font-weight:760;font-size:clamp(30px,3.6vw,52px);line-height:.92;letter-spacing:-.016em;font-variation-settings:"wdth" 78}
+.box p{margin:0;font-family:var(--serif);font-size:22px;line-height:1.3;max-width:34ch}
+
+/* Look closer */
+.notes{display:flex;flex-direction:column;gap:16px}
+.notes .q{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1.12;margin:0;min-height:4.5em}
+
+/* Two works */
+
+/* Where to see */
+
+/* Next */
+footer{border-top:1px solid var(--line);padding-block:24px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .rail{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}
+  .rail a{grid-template-columns:auto auto;border:1px solid var(--pline)}
+}
+
+/* Type system: two families (grotesque + serif), one scale */
+:root{--t-label:12px;--t-ui:16px;--t-body:19px;--t-lead:clamp(20px,2vw,25px);--t-h3:clamp(32px,4vw,56px);--t-h2:clamp(36px,5vw,72px);--t-big:clamp(56px,7vw,104px)}
+.mono{font-family:var(--display)!important;font-size:var(--t-label)!important;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-variation-settings:"wdth" 100}
+#mf button,.pill{font-size:var(--t-ui)!important}
+.notes .q{font-size:var(--t-lead)!important;line-height:1.2}
+.box p,.body p{font-size:var(--t-body)!important;line-height:1.35}
+.box h3{font-size:var(--t-h3)!important}
+h2,.ch h2{font-size:var(--t-h2)!important}
+#mf input{font-size:var(--t-big)!important}
+
+
+/* Buttons: one system. Same shape, weight and hover everywhere */
+.pill{border:1px solid currentColor!important;border-radius:99px;padding:7px 14px;text-decoration:none;transition:background .2s,color .2s}
+.pill:hover,.pill:focus-visible{background:var(--flare)!important;color:var(--ink)!important;border-color:var(--flare)!important;text-decoration:none!important}
+#mf button{border-radius:99px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+#mf button:hover{background:var(--light)!important;color:var(--ink)!important}
+
+.bar .pill{font-size:var(--t-label)!important}
+
+/* Text blocks in the grotesque; serif only for italic accent words */
+.notes .q,.box p,.body p{font-family:var(--display)!important;font-weight:300;font-style:normal;letter-spacing:0;font-variation-settings:"wdth" 100,"opsz" 12}
+
+
+/* ===== Grid and spacing system =====
+   12 columns, 24px gutters, 40px outer margin (16px on phones).
+   Spacing scale: 8 label-to-heading · 16 small groups · 24 gutters and cards · 32 inside boxes · 48 heading to content · 96 between sections */
+:root{--m:40px;--g:24px;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s12:96px}
+@media (max-width:820px){:root{--m:16px;--g:16px;--s12:64px;--s6:32px}}
+.wrap,.bar,header.bar,footer{padding-inline:var(--m)!important}
+.g12{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:var(--g)!important}
+@media (max-width:820px){.g12{grid-template-columns:repeat(4,minmax(0,1fr))!important}.g12>*{grid-column:1/-1!important}}
+.bar{padding-block:var(--s2)!important}
+section{padding-block:var(--s12) 0!important}
+footer{padding-block:var(--s3) var(--s6)!important}
+/* home */
+.hero{padding-block:var(--s3) 0!important}
+#mf{gap:var(--s2)!important}
+/* artist pages */
+.hero.g12{align-items:center;padding-block:var(--s6) var(--s12)!important}
+.hero.g12>div:first-child{grid-column:1/span 7}
+.chapters{gap:var(--s12)!important}
+.ch{gap:var(--s4)!important}
+.body{gap:var(--s3)!important}
+.box{padding:var(--s4)!important;gap:var(--s2)!important}
+
+
+/* Type audit fixes: every size from the scale */
+.rail a{font-weight:600!important}
+
+
+/* ===== Five sizes only =====
+   Label 12 (labels, menu, buttons) · Text 20 (all reading text, fields) · Title 32 (card, box and band titles, running line)
+   · Heading 72 (section headings, big numbers) · Display (one page title per page) */
+:root{--z-label:12px;--z-text:20px;--z-title:clamp(26px,2.6vw,32px);--z-head:clamp(40px,5vw,72px);
+ --t-label:var(--z-label);--t-ui:var(--z-label);--t-body:var(--z-text);--t-lead:var(--z-text);--t-h3:var(--z-title);--t-h2:var(--z-head);--t-big:var(--z-head)}
+/* buttons become labels */
+#mf button,.pill{font-size:var(--z-label)!important;letter-spacing:.1em!important;text-transform:uppercase!important;font-weight:600!important}
+/* text */
+.logo{font-size:var(--z-text)!important}
+.ss-l p,.body p,.box p,.notes .q,.rail a{font-size:var(--z-text)!important}
+/* titles */
+.box h3{font-size:var(--z-title)!important}
+/* headings and big numbers */
+h2,.ch h2,#mf input{font-size:var(--z-head)!important}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ===== Buttons: lime, white on hover ===== */
+#mf button{background:var(--flare)!important;color:var(--ink)!important;border-color:var(--flare)!important;transition:background .2s,color .2s,border-color .2s}
+#mf button:hover{background:#FFFFFF!important;color:var(--ink)!important;border-color:#FFFFFF!important}
+/* ===== Artist pages, matched to the home page (Oct 2026) ===== */
+:root{--pale:#D8FF4A}
+/* hero: text 7 columns, portrait panel 5 columns, no eye shapes */
+.hero.g12>div:first-child{grid-column:1/span 7!important}
+.a-port{grid-column:8/-1;aspect-ratio:1/1;background:var(--pale);border-radius:4px;display:grid;place-items:center}
+.a-oval{width:62%;aspect-ratio:5/6;border-radius:50%;overflow:hidden;background:#FFFFFF;color:var(--ink);display:grid;place-items:center;text-align:center}
+/* chapter openings: line, label, heading (as on the home page) */
+.chhead{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);border-top:1px solid rgba(16,60,230,.25);padding-top:14px}
+.chhead h2{margin:0;font-size:var(--z-head)!important;line-height:.95;letter-spacing:-.02em;font-weight:760;font-variation-settings:"wdth" 78}
+.ch{display:flex!important;flex-direction:column!important;gap:var(--s3)!important;padding-block:0!important;margin:0!important;border:0!important}
+.chapters{display:flex!important;flex-direction:column!important;gap:var(--s12)!important}
+.ch>*{margin:0!important}
+/* placeholders and figures */
+.box{border-radius:4px!important;padding:var(--s6)!important;display:flex;flex-direction:column;gap:var(--s2)}
+.box>*{margin:0!important}
+/* more films and games: cards as on the home page */
+/* newsletter: the same lime strip as on the home page */
+.a-news{padding-block:var(--s6)}
+.a-strip{background:var(--flare);color:var(--ink);border-radius:4px;padding:var(--s6);align-items:start}
+.a-strip .ss-l{grid-column:1/span 6;display:flex;flex-direction:column;gap:10px}
+.a-strip .ss-l .mono{font-size:var(--z-label)!important;color:var(--ink)}
+.a-strip strong{font-size:var(--z-title)!important;font-weight:760;line-height:.95;letter-spacing:-.02em;font-variation-settings:"wdth" 78}
+.a-strip strong em{font-family:var(--serif);font-style:italic;font-weight:400}
+.a-strip p{margin:0;font-size:var(--z-text)!important;font-weight:300}
+.a-strip form{grid-column:7/-1;display:flex;flex-wrap:wrap;gap:10px}
+.a-strip input{flex:1 1 220px;min-width:0;background:#FFFFFF;border:0;border-radius:99px;color:var(--ink);font:inherit;font-size:var(--z-text)!important;padding:15px 20px}
+.a-strip input::placeholder{color:rgba(0,0,0,.45)}
+.a-strip button{background:var(--ink)!important;color:#FFFFFF!important;border:0;border-radius:99px;padding:15px 26px;font-size:var(--z-label)!important;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer}
+.a-strip button:hover{background:#FFFFFF!important;color:var(--ink)!important}
+.a-strip .ok{flex-basis:100%;min-height:1.2em;font-size:var(--z-label)!important;color:var(--ink)}
+@media (max-width:820px){
+  .hero.g12>div:first-child,.a-port,.a-strip .ss-l,.a-strip form{grid-column:1/-1!important}
+}
+.a-strip #mf input{font-size:var(--z-text)!important;font-weight:400;letter-spacing:0;font-variation-settings:normal}
+.a-strip #mf button{background:var(--ink)!important;color:#FFFFFF!important}
+.a-strip #mf button:hover{background:#FFFFFF!important;color:var(--ink)!important}
+section.a-news{padding-top:var(--s6)!important;padding-bottom:var(--s6)!important}
+
+
+/* Chapter image carousels */
+.a-car{display:flex;flex-direction:column;gap:var(--s3)}
+.a-row{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.a-row::-webkit-scrollbar{display:none}
+/* League Spartan needs a little more air */
+h1{line-height:1!important;letter-spacing:-.025em!important}
+/* No italic accents: em looks like the surrounding text */
+em,strong em{font-family:inherit!important;font-style:normal!important;font-weight:inherit!important;letter-spacing:inherit!important;font-variation-settings:inherit!important}
+
+/* ===== Unified system: type, labels, spacing ===== */
+/* Headings: Gerbera Regular */
+h1,h2,h3,.ss-l strong{font-weight:500!important}
+strong em{font-weight:inherit!important}
+h2,.chhead h2{line-height:1!important;letter-spacing:-.02em!important}
+h3,.ss-l strong{line-height:1.1!important;letter-spacing:-.01em!important}
+/* Running text: one size, one leading */
+.body p,.box p,.ss-l p{font-size:var(--z-text)!important;line-height:1.35!important}
+/* Lead and quotes: title size, light */
+/* Labels: 12px, tracked */
+.mono{font-size:var(--z-label)!important;letter-spacing:.1em!important;line-height:1.5}
+/* Header labels: no capitals */
+
+/* Map filter buttons match the other pills */
+/* Spacing on the 8px scale */
+.ss-l{gap:0!important}.ss-l>*{margin:0!important}.ss-l>strong{margin-top:var(--s3)!important}.ss-l>p{margin-top:var(--s2)!important}
+form .ok{margin-top:var(--s2)!important}
+.hero h1{margin-bottom:0!important}
+.rail{gap:var(--s1)!important}
+/* Panels: 48 inside large panels, 24 inside cards */
+form .ok{margin-top:0!important}
+
+.a-oval .ph-t{font-family:var(--display);font-size:var(--z-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);padding:var(--s2)}
+.sup-btn{display:inline-block;align-self:flex-start;margin-top:var(--s3);background:var(--flare);color:var(--ink);text-decoration:none;border-radius:99px;padding:12px 22px;font-size:var(--z-label);letter-spacing:.1em;text-transform:uppercase;font-weight:600;transition:background .2s,box-shadow .2s}
+.sup-btn:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+/* Card buttons: blue outline, transparent; lime on hover */
+/* Carousel arrows: no circles, aligned to the grid */
+/* Display weights: Gerbera Black for hero and artist names, Bold for big section headings */
+.hero h1{font-weight:900!important;letter-spacing:-.02em!important}
+h2,.chhead h2{font-weight:700!important;letter-spacing:-.015em!important}
+.hero h1{line-height:.92!important}
+/* More air: project credits, Play card text, newsletter heading */
+.ss-l>p{margin-top:var(--s3)!important}
+/* Hierarchy update */
+:root{--z-label:13px;--z-card:clamp(28px,2.6vw,36px);--z-desc:22px;--z-ui:14px}
+.bar nav,.bar nav a,.bar nav .pill{font-size:var(--z-ui)!important}
+footer,footer a,footer span{font-size:var(--z-ui)!important}
+/* One button size: 44px high, 24px side padding */
+.sup-btn{display:inline-flex!important;align-items:center;height:44px;box-sizing:border-box;padding:0 var(--s3)!important;line-height:1!important;font-size:var(--z-label)!important;letter-spacing:.1em!important;font-weight:600!important}
+/* Leading: tight for display, generous for explanatory text */
+h1{line-height:.92!important}
+h2,.chhead h2{line-height:.95!important}
+h3,.ss-l strong{line-height:1.05!important}
+.body p,.box p,.ss-l p{line-height:1.55!important}
+.ss-l>p{margin-top:var(--s4)!important}
+/* More air: 96 between sections, 48 within, 32 inside cards */
+#subscribe{margin-top:var(--s12)!important}
+.a-news{padding-top:var(--s12)!important;padding-bottom:var(--s12)!important}
+.chhead{gap:var(--s3)!important}.chhead h2{margin-top:0!important}
+/* All buttons: outline only, colour on hover */
+.a-strip button,#mf button,.sup-btn,.bar nav .pill{background:transparent!important;border:0!important;box-shadow:inset 0 0 0 1px currentColor!important;transition:background .2s,color .2s,box-shadow .2s!important}
+/* on blue */
+.box .sup-btn,.bar nav .pill{color:#fff!important}
+.box .sup-btn:hover,.bar nav .pill:hover{background:var(--flare)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--flare)!important;text-decoration:none!important}
+/* on lime */
+#subscribe:not(.alt) button,.a-strip button{color:var(--ink)!important}
+#subscribe:not(.alt) button:hover,.a-strip button:hover{background:var(--ink)!important;color:#fff!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
+.a-strip button{height:44px;padding:0 var(--s3)!important;line-height:1!important}
+.a-strip #mf button{background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
+.a-strip #mf button:hover{background:var(--ink)!important;color:#fff!important}
+.a-strip button,.a-strip #mf button{height:60px!important}
+/* Chapter timeline: no pill, a line under the active title */
+.rail a,.rail a.on{background:none!important;border:0!important;border-radius:0!important;padding:var(--s1) 0!important;color:var(--ink)!important;column-gap:var(--s2)!important}
+.rail{flex-direction:column!important;flex-wrap:nowrap!important;gap:var(--s2)!important}.rail a{grid-template-columns:1fr!important;row-gap:4px!important}
+/* Timeline underline: same as the site's other links */
+/* Artist pages and About: narrow blue header, white hero */
+.bar{padding-top:var(--s1)!important;padding-bottom:var(--s1)!important;background:var(--ink)!important}
+main>.hero,main>.wrap:not(.a-more):not(.a-news){background:#fff!important;color:var(--ink)!important}
+.hero h1{color:var(--ink)!important}
+.chhead{padding-top:var(--s2)!important}
+/* About: intro sentence on a blue band *//* Match home page type: intro statement, section heads, card text */
+.chhead{gap:var(--s1)!important}
+.body p,.box p{font-size:var(--z-text)!important;line-height:1.55!important;font-weight:300!important}
+.box h3{font-size:var(--z-card)!important;font-weight:500!important;line-height:1.05!important;letter-spacing:-.01em!important}.hero h1{font-size:clamp(36px,6.2vw,96px)!important;line-height:1.04!important}/* Ivy Epic (Adobe Fonts kit rvz6rgb) for the hero and artist names */
+.hero h1{font-family:"ivyepic","Ivy Epic","IvyEpic",sans-serif!important;font-weight:700!important;letter-spacing:-.01em!important}
+/* Ivy Epic Regular for everything else */
+:root{--display:"ivyepic","Ivy Epic","IvyEpic","Helvetica Neue",Arial,sans-serif!important;--serif:var(--display)!important;--mono:var(--display)!important}
+body,body *:not(.headline h1):not(.hero h1):not(.film .txt h3):not(.fc-txt h3):not(.a-card:not(.gm) .a-txt h3){font-family:var(--display)!important}
+/* Carousel arrows drawn as lines, so they don't depend on the font */
+/* Newsletter: description in bold, form aligned to the top */
+.ss-l>p{font-weight:400!important}
+.a-strip{align-items:start!important}
+.a-strip>form,.a-strip>.ss-l{align-self:start!important;margin-top:0!important}
+html body .box h3:not(#z){font-weight:700!important}
+.ss-l>.mono{line-height:20px!important}
+html body .a-strip>form:not(#z){margin-top:calc(20px + var(--s3))!important}
+@media (max-width:820px){html body .a-strip>form:not(#z){margin-top:0!important}}
+form .ok:empty{display:none!important}
+.chapters>.ch .body{max-width:calc((100% - 11*var(--g))/12*7 + 6*var(--g))}
+#fund .box{margin-top:0}
+html body #fund .box h3:not(#z){font-size:var(--z-head)!important;line-height:.95!important;letter-spacing:-.015em!important;margin-bottom:var(--s3)!important}
+html body #fund .box:not(#z){gap:0!important}
+html body #fund .box p:not(#z){margin:0!important}
+html body #fund .box .sup-btn:not(#z){margin-top:var(--s3)!important}
+html body main>.hero:not(#z){padding-bottom:var(--s6)!important}
+html body .ss-l strong:not(#z),html body .ss-l strong *:not(#z){font-weight:700!important}
+/* Dates align with the top of the card number */
+html body main>.hero.g12:not(#z){align-items:start!important}
+html body .a-news .a-strip:not(#z){margin-top:var(--s6)!important}
+@media (max-width:820px){html body main>.hero .a-port:not(#z){margin-top:16px!important}}
+
+/* ===== About: sections beside the photo ===== */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html body main>.hero.g12:not(#z){padding-top:var(--s6)!important;padding-bottom:var(--s12)!important}
+.ab-col .chapters>.ch .body{max-width:calc((100% - 6*var(--g))/7*5 + 4*var(--g))}
+@media (max-width:820px){.dbr{display:none}}
+.ab-col .chapters>.ch:first-child .chhead{border-top:0;padding-top:0!important}
+.hero .a-port{position:sticky;top:calc(52px + var(--s6))}
+@media (max-width:820px){.hero .a-port{position:static;order:-1;margin-top:0!important;margin-bottom:var(--s6)}}
+
+/* ===== About: full-width fund band ===== */
+.fund-band{background:var(--ink);color:var(--light)}
+html body .fund-band .box:not(#z){grid-column:1/-1;background:none!important;border-radius:0!important;box-shadow:none!important;padding:var(--s12) 0!important;margin:0!important}
+html body main>.hero.g12:not(#z){padding-bottom:var(--s12)!important}
+.ab-thanks{padding-block:var(--s12)}
+.ab-thanks .ab-col{grid-column:1/span 7}
+.ab-thanks .chhead{border-top:0!important;padding-top:0!important}
+html body main>section.fund-band:not(#z){padding:0!important}
+html body main>section.ab-thanks:not(#z){padding-top:var(--s12)!important;padding-bottom:var(--s12)!important}
+@media (max-width:820px){html body .fund-band .box:not(#z){padding:64px 0!important}html body main>section.ab-thanks:not(#z){padding-top:64px!important;padding-bottom:64px!important}html body main>.hero.g12:not(#z){padding-top:32px!important;padding-bottom:64px!important}.ab-col .chapters>.ch .body{max-width:none}}
+html body .ab-col .ch+.ch .chhead:not(#z){padding-top:var(--s6)!important}
+@media (max-width:820px){html body .ab-col .ch+.ch .chhead:not(#z){padding-top:32px!important}}
+
+/* body text in Ivy Epic Regular */
+html body :is(p,li,.quote,blockquote):not(#z){font-weight:400!important}
+
+/* ===== Four sizes only =====
+   Label 13 · Text 22 (21 on phones) · Title 32 · Heading 72. Page titles use Heading.
+   Phones scale Title and Heading down together (26 and 40). */
+:root{--z-label:13px;--z-ui:13px;--z-text:22px;--z-desc:22px;--z-title:clamp(26px,2.5vw,32px);--z-card:var(--z-title);--z-head:clamp(40px,5vw,72px);
+ --t-label:var(--z-label);--t-ui:var(--z-label);--t-body:var(--z-text);--t-lead:var(--z-text);--t-h3:var(--z-title);--t-h2:var(--z-head);--t-big:var(--z-head)}
+@media (max-width:820px){:root{--z-text:21px;--z-desc:21px}}
+html body h1:not(.vh) span:not(#z):not(#y),html body h1:not(.vh):not(#z):not(#y){font-size:var(--z-head)!important}
+html body .chhead h2:not(#z):not(#y),html body .sechead h2:not(#z):not(#y){font-size:var(--z-title)!important}
+html body .intro p:not(#z):not(#y),html body .lead p:not(#z):not(#y){font-size:var(--z-title)!important}
+html body .quote:not(#z):not(#y),html body .quote em:not(#z):not(#y){font-size:var(--z-title)!important}
+html body .proposal .quote:not(#z):not(#y){font-size:var(--z-text)!important}
+html body .lp-plus span:not(#z):not(#y){font-size:var(--z-title)!important}
+html body .cc-ctrl button:not(#z):not(#y),html body .lo-mv button:not(#z):not(#y){font-size:var(--z-label)!important}
+html body .bar nav a:not(#z):not(#y),html body footer span:not(#z):not(#y),html body footer a:not(#z):not(#y){font-size:var(--z-label)!important}
+html body .fc-txt h3:not(#z):not(#y),html body .gc-txt h3:not(#z):not(#y),html body .a-txt h3:not(#z):not(#y){font-size:var(--z-title)!important}
+html body .body p:not(#z):not(#y),html body .body p a:not(#z):not(#y),html body .box p:not(#z):not(#y){font-size:var(--z-text)!important}
+/* ===== Phones: burger menu, bigger tap areas, no clipped headings ===== */
+@media (max-width:600px){
+html body .bar:not(#z):not(#y){display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:0!important;padding:var(--s1) var(--gut)!important}
+html body .bar .logo:not(#z):not(#y){min-height:44px;display:inline-flex;align-items:center;position:relative}
+html body .bar .burger:not(#z):not(#y){display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:none;color:var(--light);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body .bar .burger i:not(#z):not(#y){position:relative;display:block;width:24px;height:2px;background:currentColor;border-radius:1px;transition:background .15s}
+html body .bar .burger i:not(#z):not(#y)::before,html body .bar .burger i:not(#z):not(#y)::after{content:"";position:absolute;left:0;width:24px;height:2px;background:currentColor;border-radius:1px;transition:transform .25s,top .25s}
+html body .bar .burger i:not(#z):not(#y)::before{top:-8px}
+html body .bar .burger i:not(#z):not(#y)::after{top:8px}
+html body .bar.open .burger i:not(#z):not(#y){background:transparent}
+html body .bar.open .burger i:not(#z):not(#y)::before{top:0;transform:rotate(45deg)}
+html body .bar.open .burger i:not(#z):not(#y)::after{top:0;transform:rotate(-45deg)}
+html body .bar nav:not(#z):not(#y){display:none!important}
+html body .bar.open:not(#z):not(#y){background:var(--ink)!important}
+html body .bar.open nav:not(#z):not(#y){display:flex!important;flex-direction:column;align-items:stretch;flex-basis:100%;order:3;gap:0;padding:var(--s1) 0 var(--s3);max-height:calc(100vh - 72px);overflow-y:auto}
+html body .bar.open nav a:not(.pill):not(#z):not(#y){display:flex;align-items:center;min-height:56px;font-family:var(--display);font-size:var(--z-title)!important;font-weight:700;letter-spacing:-.01em;text-transform:none;border-top:1px solid rgba(255,255,255,.25);font-variation-settings:normal}
+html body .bar.open nav .pill:not(#z):not(#y){display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:44px;margin-top:var(--s3);padding:0 var(--s3)}
+}
+@media (min-width:601px){html body .bar .burger:not(#z):not(#y){display:none}}
+@media (max-width:820px){
+html body .substrip .nw:not(#z):not(#y){white-space:normal!important}
+html body .chhead .watch:not(#z):not(#y),html body .gc-arrow:not(#z):not(#y),html body .cc-ctrl button:not(#z):not(#y){position:relative}
+html body .chhead .watch:not(#z):not(#y)::after,html body .gc-arrow:not(#z):not(#y)::after,html body .cc-ctrl button:not(#z):not(#y)::after{content:"";position:absolute;inset:-12px -6px}
+}
+/* One green: portrait panels use the same lime as the buttons, tags and newsletter */
+:root{--pale:#D8FF4A}
+html body .film .pic:not(#z),html body .fc-pic:not(#z),html body .a-port:not(#z),html body .a-pic:not(#z){background:var(--flare)!important}
+html body form input[type=email]:not(#z):not(#y){background:#fff!important}html body form input[type=email]:not(#z):not(#y)::placeholder{color:rgba(16,60,230,.6)!important}
+/* Big screens: one 1760px frame for every page */
+@media (min-width:1840px){html body header.bar:not(#z):not(#y),html body main .wrap:not(#z):not(#y),html body footer:not(#z):not(#y){padding-left:calc((100vw - 1760px)/2)!important;padding-right:calc((100vw - 1760px)/2)!important}}
+/*RESPONSIVE-PASS*/
+/*EMAILSIZE*/
+html body input[type="email"]:not(#z):not(#y),html body input[type="email"]::placeholder{font-size:17px!important}
+@media(max-width:600px){html body input[type="email"]:not(#z):not(#y),html body input[type="email"]::placeholder{font-size:16px!important}}
+/* Subscribe button and email field: same 44px height as the other pill buttons */
+html body .substrip button:not(#z):not(#y){height:44px!important}
+html body .substrip input:not(#z):not(#y){height:44px!important;padding-block:0!important}
+/* Logo eye: new shape */
+html body header.bar .logo svg:not(#z):not(#y){width:34px;height:20px;flex:none}
+/* Logo: badge and Cy wordmark, one line */
+html body header.bar .logo svg.brand:not(#z):not(#y){height:33px;width:177px;flex:none;display:block}
+@media (max-width:600px){html body header.bar .logo svg.brand:not(#z):not(#y){height:32px;width:172px}}
+/* Menu bar: solid brand blue, no see-through */
+html body header.bar:not(#z):not(#y){background-color:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* Big screens (1600px and up): the lines under the menu, around the running line and above the footer stop at the page frame, not at the screen edges */
+@media (min-width:1840px){
+html body header.bar:not(#z):not(#y){border-bottom-color:transparent!important;background-origin:border-box;background-repeat:no-repeat;background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5))!important;background-size:var(--width-page) 1px!important;background-position:center bottom!important}
+html body .marquee:not(#z):not(#y){border-top-color:transparent!important;border-bottom-color:transparent!important;background-origin:border-box;background-repeat:no-repeat;background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)),linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5))!important;background-size:var(--width-page) 1px,var(--width-page) 1px!important;background-position:center top,center bottom!important}
+html body footer:not(#z):not(#y){border-top-color:transparent!important;background-origin:border-box;background-repeat:no-repeat;background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5))!important;background-size:var(--width-page) 1px!important;background-position:center top!important}
+}
+/* Shared tokens: spacing scale, editorial widths, page grid (12 columns, 24px gutter, 40px margin, 1760px maximum) */
+:root{--space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:48px;--space-6:64px;--space-7:96px;--space-8:120px;--width-reading:660px;--width-feature:800px;--width-wide:1020px;--width-page:1760px;--page-margin:40px;--grid-columns:12;--grid-gutter:24px}
+
+/* Mobile pass: breakpoints mobile <=767, tablet 768-1023, desktop >=1024. Desktop is untouched. */
+@media (max-width:1023px){
+html body footer nav a:not(#z):not(#y),html body .credits a:not(#z):not(#y),html body .film .links a:not(#z):not(#y){display:inline-block;padding-block:12px;margin-block:-12px}
+html body .gc-arrow:not(#z):not(#y)::after{inset:-12px -8px}
+html body .chhead .watch:not(#z):not(#y)::after{inset:-13px -6px}
+}
+@media (min-width:601px) and (max-width:1023px){
+html body header.bar nav a:not(#z):not(#y),html body header.bar .logo:not(#z):not(#y){display:inline-block;padding:12px 4px;margin:-12px -4px}
+}
+@media (max-width:600px){html.menu-open,html.menu-open body{overflow:hidden}}
+@media (max-width:359px){html body input[type=email]:not(#z):not(#y)::placeholder{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>/*BENURI*/html body footer:not(#z):not(#y){align-items:center}html body footer .bu-logo:not(#z):not(#y){display:inline-flex;align-items:center;padding-block:0;margin-block:0;line-height:0;border:0;text-decoration:none;transition:opacity .2s}html body footer .bu-logo img{display:block;height:56px;width:auto}@media(min-width:601px){html body footer:not(#z):not(#y){justify-content:flex-start}html body footer nav:not(#z):not(#y){margin-left:auto;order:2}html body footer .bu-logo:not(#z):not(#y){order:3;margin-left:32px}}html body footer .bu-logo:hover{opacity:.8}html body footer .bu-logo:focus-visible{outline:2px solid #C8FF2E;outline-offset:6px}@media(max-width:600px){html body footer .bu-logo img{height:48px}}</style><style>/*NOLINES*/html body .ab-col .ch+.ch .chhead:not(#z):not(#y){border-top:0!important;padding-top:0!important}</style></head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="The Jewish Eye, home">
+    <svg class="brand" viewBox="-0.02 -20.16 216.48 40.32" aria-hidden="true" focusable="false"><g transform="translate(0.000 -20.160) scale(0.21000) translate(-4 -4)"><path fill="currentColor" fill-rule="evenodd" d="M4 100A96 96 0 1 0 196 100A96 96 0 1 0 4 100Z M20 100Q100 22 180 100Q100 178 20 100Z M74 100A26 26 0 1 0 126 100A26 26 0 1 0 74 100Z"/></g><g fill="currentColor" transform="translate(-593.510 -402.650)"><path d="M656.8,398.4h-4.16v12.65h-4.58v-12.65h-4.15v-4.15h12.89V398.4Z"/><path transform="translate(-0.3 0)" d="M664.48,401.76c-.75,0-1.25.48-1.68,1.05v8.24h-4.4v-17.52h4.4v8.06c.69-1.78,2.06-2.93,3.79-2.93,2.45,0,4.13,1.71,4.13,4.44v7.95h-4.42v-7.06C666.3,402.6,665.65,401.76,664.48,401.76Z"/><path transform="translate(-0.6 0)" d="M679.48,407.71c1.6.07,4.63-.79,5.23-1.05l-.31,3.72c-1.61.6-3.96,1.03-5.55,1.03-3.81,0-6.14-2.26-6.14-6.27s2.4-6.48,6.31-6.48c3.53,0,5.71,2.31,5.71,6.32h-7.82C676.98,406.73,677.8,407.59,679.48,407.71ZM680.94,403.7c-.19-1.46-.77-2.3-1.9-2.3s-1.84.89-2.06,2.3H680.94Z"/><path transform="translate(-0.6 0)" d="M691.09,410.76l-.34-3.91c1.83.89,3.99,1.34,3.99-.96v-11.64h4.66l.07,11.81c.02,3.36-2.19,5.37-4.78,5.37C693.01,411.43,691.71,410.98,691.09,410.76Z"/><path transform="translate(-0.9 0)" d="M708.44,407.71c1.61.07,4.64-.79,5.24-1.05l-.32,3.72c-1.6.6-3.96,1.03-5.54,1.03-3.82,0-6.15-2.26-6.15-6.27s2.41-6.48,6.32-6.48c3.53,0,5.71,2.31,5.71,6.32h-7.82C705.95,406.73,706.76,407.59,708.44,407.71ZM709.91,403.7c-.19-1.46-.77-2.3-1.9-2.3s-1.85.89-2.06,2.3H709.91Z"/><path transform="translate(-0.9 0)" d="M723.97,403.78l-1.68,7.27h-4.39l-3.51-12h4.37l1.95,8.88,1.92-8.88h2.83l1.92,8.88,1.94-8.88h4.13l-3.33,12h-4.47L723.97,403.78Z"/><path transform="translate(-1.2 0)" d="M737.27,393.86c1.41,0,2.54.75,2.54,1.87s-1.13,1.9-2.54,1.9-2.55-.74-2.55-1.9S735.85,393.86,737.27,393.86ZM739.45,399.05v12h-4.39v-12H739.45Z"/><path transform="translate(-1.5 0)" d="M746.91,401.25c-.81,0-1.24.27-1.24.73,0,.62,1.17,1,2.92,1.56,2.64.81,3.82,2.11,3.82,3.81,0,2.55-1.82,4.08-5.26,4.08-1.92,0-3.55-.41-5.28-1.34l.24-2.91c2.04,1.37,3.84,1.68,5.04,1.68.99,0,1.4-.28,1.4-.79,0-.62-1.3-1.08-3.29-1.75-2.14-.74-3.34-1.82-3.34-3.77,0-2.35,1.63-3.86,4.68-3.86,1.99,0,3.7.52,5.23,1.41l-.26,2.91C749.75,401.81,748.04,401.25,746.91,401.25Z"/><path transform="translate(-1.8 0)" d="M760.47,401.76c-.74,0-1.24.48-1.68,1.05v8.24h-4.39v-17.52h4.39v8.06c.7-1.78,2.07-2.93,3.8-2.93,2.45,0,4.13,1.71,4.13,4.44v7.95h-4.42v-7.06C762.3,402.6,761.65,401.76,760.47,401.76Z"/><path transform="translate(-2.9 0)" d="M786.71,394.25v4.17h-7.44v3.03h5.52v1.99h-5.52v3.43h7.44v4.18h-12.12v-16.8H786.71Z"/><path transform="translate(-2.9 0)" d="M791.48,416.95c-2.35,0-3.36-.57-3.38-.6l-.34-3.6c.99.51,1.87.77,2.64.77,1.23,0,2.11-.82,2.64-2.47h-2.45l-3.33-12h4.53l2.04,9.14,2.07-9.14h4.34l-3.31,11.83-.05.17C795.87,415.06,794.17,416.95,791.48,416.95Z"/><path transform="translate(-2.9 0)" d="M807.61,407.71c1.61.07,4.63-.79,5.23-1.05l-.31,3.72c-1.61.6-3.96,1.03-5.54,1.03-3.82,0-6.15-2.26-6.15-6.27s2.4-6.48,6.31-6.48c3.53,0,5.72,2.31,5.72,6.32h-7.83C805.11,406.73,805.93,407.59,807.61,407.71ZM809.07,403.7c-.19-1.46-.76-2.3-1.89-2.3s-1.85.89-2.07,2.3H809.07Z"/></g></svg>
+  </a>
+  <nav class="mono" id="site-nav" aria-label="Main">
+    <a href="about.html">About</a>
+    <a href="index.html#subscribe">Subscribe</a>
+    <a class="pill" href="https://www.instagram.com/tatiana_von_beelen/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><i aria-hidden="true"></i></button>
+</header>
+<main>
+  <div class="hero wrap g12">
+    <div class="ab-col" style="min-width:0">
+      <h1 class="vh">The Jewish Eye</h1>
+      <div class="chapters">
+      <article class="ch" id="p1">
+        <div class="chhead"><h2>Image credits</h2></div>
+        <div class="body"><p>Images on the home page.</p>
+<p>Mark Gertler, Agapanthus, 1914. Image courtesy of <a href="https://www.ngv.vic.gov.au/explore/collection/work/3978/" target="_blank" rel="noopener">National Gallery of Victoria</a>, Melbourne.</p>
+<p>Jankel Adler, The Artist, 1927. Image courtesy of <a href="https://www.christies.com/" target="_blank" rel="noopener">Christie’s</a>.</p>
+<p>Lily Delissa Joseph, Self-Portrait with Candles, c.1895. Image courtesy of [source].</p>
+<p>[Artist], [title], [year]. Landscape with houses. Image courtesy of [source].</p>
+<p>Mark Gertler, photograph. Image courtesy of [source].</p></div>
+      </article>
+      <article class="ch" id="p2">
+        <div class="chhead"><h2>Privacy</h2></div>
+        <div class="body"><p>The newsletter form asks for your email address and nothing else. It is used to send one artist story a month, and you can unsubscribe from any email. Your address is held by [newsletter service].</p>
+<p>To ask for your address to be removed, write to [email address].</p></div>
+      </article>
+      <article class="ch" id="p2b">
+        <div class="chhead"><h2>Copyright</h2></div>
+        <div class="body"><p>If you hold the rights to an image on this site and would like it credited differently or removed, please write to [email address].</p></div>
+      </article>
+      </div>
+    </div>
+    
+  </div>
+  <section class="wrap a-news"><div class="a-strip g12" id="subscribe"><div class="ss-l"><span class="mono">Newsletter</span><strong><span class="nw">A new artist story in your inbox.</span> <br class="d">Once per month.</strong></div><form id="mf" novalidate><label for="em" class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your email</label><input id="em" type="email" placeholder="Your email address" autocomplete="email"><button type="submit">Subscribe</button><div class="ok mono" id="ok" role="status"></div></form></div></section>
+</main>
+<footer class="wrap mono">
+  <span>The Jewish Eye · London</span>
+  <a class="bu-logo" href="https://benuri.org" target="_blank" rel="noopener" aria-label="Ben Uri Gallery"><img src="img/ben-uri-gallery-logo-white.png" alt="Ben Uri Gallery" width="160" height="160"></a>
+  <nav aria-label="Elsewhere"><a href="https://www.instagram.com/tatiana_von_beelen/" target="_blank" rel="noopener">Instagram</a><a href="index.html">Home</a><a href="about.html">About</a></nav>
+</footer>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll(".rail a"));
+  var map={};links.forEach(function(l){map[l.getAttribute("href").slice(1)]=l;});
+  if(links.length) links[0].classList.add("on");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.classList.remove("on");});map[e.target.id].classList.add("on");}});},{rootMargin:"-40% 0px -55% 0px"});
+    document.querySelectorAll(".ch").forEach(function(c){io.observe(c);});
+  }
+  var notes=[];
+  function show(k){
+    var t=document.getElementById("lk-t"),q=document.getElementById("lk-q");if(!t)return;
+    t.textContent=(k+1)+" / "+notes.length+" · "+notes[k][0];q.textContent=notes[k][1];
+    document.querySelectorAll("[data-k]").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.k===k));});
+  }
+  document.querySelectorAll("[data-k]").forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.k);});});
+  document.getElementById("mf").addEventListener("submit",function(e){
+    e.preventDefault();var v=document.getElementById("em").value.trim();var ok=document.getElementById("ok");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ok.textContent="Type a full email address, like name@example.com";return;}
+    ok.textContent="Preview only: sign-up will connect to the newsletter service at launch";
+  });
+})();
+</script>
+
+<script>
+document.querySelectorAll(".a-car").forEach(function(c){var r=c.querySelector(".a-row");
+function step(d){var f=r.querySelector("figure");var g=parseFloat(getComputedStyle(r).columnGap)||24;r.scrollBy({left:d*((f?f.getBoundingClientRect().width:300)+g),behavior:"smooth"});}
+c.querySelector(".a-prev").addEventListener("click",function(){step(-1);});c.querySelector(".a-next").addEventListener("click",function(){step(1);});});
+</script>
+<script>
+(function(){var bar=document.querySelector('.bar');if(!bar)return;var b=bar.querySelector('.burger'),nav=bar.querySelector('nav');if(!b||!nav)return;
+function set(o){bar.classList.toggle('open',o);document.documentElement.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(){set(!bar.classList.contains('open'))});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bar.classList.contains('open')){set(false);b.focus()}});
+window.matchMedia('(min-width:601px)').addEventListener('change',function(m){if(m.matches)set(false)});
+})();
+</script>
+</body>
+</html>

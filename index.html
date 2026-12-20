@@ -573,7 +573,7 @@ html body .substrip input:not(#z):not(#y){height:44px!important;padding-block:0!
 /* Phones: the hero is full width and fills the first screen */
 @media (max-width:767px){html body .stage:not(#z):not(#y){margin-inline:calc(var(--m) * -1);max-width:none;border-radius:0;aspect-ratio:auto;height:max(448px,calc(100vh - 153px));height:max(448px,calc(100svh - 153px))}html body .hero .headline:not(#z):not(#y){padding-inline:var(--m)!important}}
 /* Trailer: opens from the hero button */
-html body .tm:not(#z):not(#y){position:fixed;inset:0;z-index:200;display:none;flex-direction:column;justify-content:center;background:rgba(5,12,64,.93);padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+html body .tm:not(#z):not(#y){position:fixed;inset:0;z-index:200;display:none;flex-direction:column;justify-content:center;background:rgb(5,12,64);padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 html body .tm.open:not(#z):not(#y){display:flex}
 html body .tm-box:not(#z):not(#y){width:min(100%,calc((100vh - 128px)*16/9));margin-inline:auto;display:flex;flex-direction:column;gap:var(--s2,16px)}
 html body .tm video:not(#z):not(#y){display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--ink)}
@@ -771,7 +771,7 @@ window.matchMedia('(min-width:601px)').addEventListener('change',function(m){if(
 <script>
 (function(){var m=document.getElementById('tmod'),v=document.getElementById('tmv'),x=document.getElementById('tmx'),cta=document.getElementById('watch'),cta2=document.getElementById('watch2'),last=null;
 if(!m||!v||!cta)return;
-var T={watch:['the-jewish-eye-trailer.mp4','img/trailer-poster.jpg','The Jewish Eye trailer, 22 seconds, no sound'],watch2:['mark-gertler-trailer-16x9.mp4','img/mark-gertler-trailer-cover.jpg','Mark Gertler trailer, 21 seconds, no sound']};
+var T={watch:['the-jewish-eye-trailer.mp4','img/trailer-poster.jpg','The Jewish Eye trailer, 22 seconds, no sound'],watch2:['mark-gertler-trailer-16x9.mp4','img/mark-gertler-trailer-cover.jpg','Mark Gertler trailer, 24 seconds, no sound']};
 function open(k){var t=T[k]||T.watch;last=document.activeElement;v.poster=t[1];v.setAttribute('aria-label',t[2]);v.src=t[0];m.classList.add('open');document.body.style.overflow='hidden';x.focus();var p=v.play();if(p&&p.catch)p.catch(function(){})}
 function close(){v.pause();v.removeAttribute('src');v.load();m.classList.remove('open');document.body.style.overflow='';if(last&&last.focus)last.focus()}
 cta.addEventListener('click',function(e){e.preventDefault();open('watch')});

@@ -502,7 +502,7 @@ html body main>.hero h1:not(#z):not(#y):not(#x){font-weight:700!important}
     </div>
     <div class="a-side"><div class="ab-pic"><img src="img/tatiana-von-beelen.jpg" alt="Tatiana von Beelen in a long black coat, turning in motion in front of a concrete building" width="864" height="1152"></div></div>
   </div>
-  <section class="wrap a-news"><div class="a-strip g12" id="subscribe"><div class="ss-l"><span class="mono">The newsletter</span><strong><span class="nw">A new artist story in your inbox.</span> <br class="d">Once per month.</strong></div><form id="mf" novalidate><label for="em" class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your email</label><input id="em" type="email" placeholder="Your email address" autocomplete="email"><button type="submit">Subscribe</button><div class="ok mono" id="ok" role="status"></div></form></div></section>
+  <section class="wrap a-news"><div class="a-strip g12" id="subscribe"><div class="ss-l"><span class="mono">The newsletter</span><strong><span class="nw">A new artist story in your inbox.</span> <br class="d">Once per month.</strong></div><form id="mf" method="POST" action="https://1af7f160.sibforms.com/serve/MUIFAAQMygj2rklZkBVdKNZEtHhm1QyCLK4aWtR2itCYs_Wo-3k-MFFcqwExrHUhb8mBJvC03VuvFLkRoiDcHUDh2BWWA0WcB9Q-_3fIdlq8sHUbqlpeuXr8igcqw4iQ0pLDyTSOzdCQ7TzybyjJn--YZzz3AaAau9DiOettsGZltDmfLrRbKa3JnWtroopeKtFtVpSgrSUWvWiZJQ==" novalidate><label for="em" class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your email</label><input id="em" name="EMAIL" type="email" placeholder="Your email address" autocomplete="email" required><button type="submit">Subscribe</button><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><input type="hidden" name="locale" value="en"><div class="ok mono" id="ok" role="status"></div></form></div></section>
 </main>
 <footer class="wrap mono">
   <span>The Jewish Eye · London</span><span class="ft-thanks">Supported by <a href="https://wingate.org.uk" target="_blank" rel="noopener">Harold Hyam Wingate Foundation</a>, <a href="https://benuri.org" target="_blank" rel="noopener">Ben Uri Gallery</a> and <a href="https://www.theus.org.uk" target="_blank" rel="noopener">the United Synagogue</a></span>
@@ -524,10 +524,20 @@ html body main>.hero h1:not(#z):not(#y):not(#x){font-weight:700!important}
     document.querySelectorAll("[data-k]").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.k===k));});
   }
   document.querySelectorAll("[data-k]").forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.k);});});
-  document.getElementById("mf").addEventListener("submit",function(e){
-    e.preventDefault();var v=document.getElementById("em").value.trim();var ok=document.getElementById("ok");
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ok.textContent="Type a full email address, like name@example.com";return;}
-    ok.textContent="Preview only: sign-up will connect to the newsletter service at launch";
+  /* ---------- Newsletter form (Brevo) ---------- */
+  var form=document.getElementById("mf");
+  if(form)form.addEventListener("submit",function(e){e.preventDefault();
+    var em=document.getElementById("em"),ok=document.getElementById("ok"),btn=form.querySelector("button");
+    em.value=em.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){ok.textContent="Type a full email address, like name@example.com";em.focus();return;}
+    btn.disabled=true;ok.textContent="Sending";
+    fetch(form.action+"?isAjax=1",{method:"POST",body:new FormData(form)})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d.success){form.reset();ok.textContent="Please check your inbox to confirm your subscription.";}
+        else ok.textContent=(d.errors&&d.errors.EMAIL)||"Your subscription could not be saved. Please try again.";})
+      .catch(function(){ok.textContent="Your subscription could not be saved. Please try again.";})
+      .then(function(){btn.disabled=false;});
   });
 })();
 </script>

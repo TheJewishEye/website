@@ -732,7 +732,7 @@ html body .fc-oval img[src*="abram-games-photograph"]:not(#z):not(#y):not(#x){po
     <div class="gc-ctrl"><button type="button" class="gc-arrow" id="fcprev" aria-label="Previous artists">←</button><button type="button" class="gc-arrow" id="fcnext" aria-label="More artists">→</button></div>
     <div class="substrip g12" id="subscribe">
       <div class="ss-l"><span class="mono">The newsletter</span><strong><span class="nw">A new artist story in your inbox.</span> <br class="d">Once per month.</strong></div>
-      <form id="mf2" novalidate><label for="em2" class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your email</label><input id="em2" type="email" placeholder="Your email address" autocomplete="email"><button type="submit">Subscribe</button><div class="ok mono" id="ok2" role="status"></div></form>
+      <form id="mf2" method="POST" action="https://1af7f160.sibforms.com/serve/MUIFAAQMygj2rklZkBVdKNZEtHhm1QyCLK4aWtR2itCYs_Wo-3k-MFFcqwExrHUhb8mBJvC03VuvFLkRoiDcHUDh2BWWA0WcB9Q-_3fIdlq8sHUbqlpeuXr8igcqw4iQ0pLDyTSOzdCQ7TzybyjJn--YZzz3AaAau9DiOettsGZltDmfLrRbKa3JnWtroopeKtFtVpSgrSUWvWiZJQ==" novalidate><label for="em2" class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your email</label><input id="em2" name="EMAIL" type="email" placeholder="Your email address" autocomplete="email" required><button type="submit">Subscribe</button><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><input type="hidden" name="locale" value="en"><div class="ok mono" id="ok2" role="status"></div></form>
     </div>
   </section>
 
@@ -819,11 +819,21 @@ html body .fc-oval img[src*="abram-games-photograph"]:not(#z):not(#y):not(#x){po
   carousel("fcrow",".fc","fcprev","fcnext");
   carousel("gcrow",".gc","gcprev","gcnext");
 
-  /* ---------- Newsletter form (preview only) ---------- */
+  /* ---------- Newsletter form (Brevo) ---------- */
   var form=document.getElementById("mf2");
   if(form)form.addEventListener("submit",function(e){e.preventDefault();
-    var v=document.getElementById("em2").value.trim(),ok=document.getElementById("ok2");
-    ok.textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Preview only: sign-up will connect to the newsletter service at launch":"Type a full email address, like name@example.com";});
+    var em=document.getElementById("em2"),ok=document.getElementById("ok2"),btn=form.querySelector("button");
+    em.value=em.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){ok.textContent="Type a full email address, like name@example.com";em.focus();return;}
+    btn.disabled=true;ok.textContent="Sending";
+    fetch(form.action+"?isAjax=1",{method:"POST",body:new FormData(form)})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d.success){form.reset();ok.textContent="Please check your inbox to confirm your subscription.";}
+        else ok.textContent=(d.errors&&d.errors.EMAIL)||"Your subscription could not be saved. Please try again.";})
+      .catch(function(){ok.textContent="Your subscription could not be saved. Please try again.";})
+      .then(function(){btn.disabled=false;});
+  });
 
   /* ---------- Closing call to action: scroll to the form and focus the email field ---------- */
   var cta=document.querySelector(".cta-sub");
